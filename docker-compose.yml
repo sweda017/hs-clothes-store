@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: hs-clothes-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: hs_clothes
+      POSTGRES_USER: hs_clothes
+      POSTGRES_PASSWORD: hs_clothes_dev
+    ports:
+      - "5432:5432"
+    volumes:
+      - hs_clothes_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hs_clothes -d hs_clothes"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  hs_clothes_pgdata:

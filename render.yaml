@@ -1,0 +1,26 @@
+# Render Blueprint: Django (serves the React build too) + managed PostgreSQL.
+services:
+  - type: web
+    name: hs-clothes-store
+    runtime: python
+    rootDir: backend
+    buildCommand: ./build.sh
+    startCommand: gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --timeout 60
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.3
+      - key: DEBUG
+        value: "False"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase: {name: hs-clothes-db, property: connectionString}
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: CORS_ALLOWED_ORIGINS
+        value: https://hs-clothes-store.onrender.com
+databases:
+  - name: hs-clothes-db
+    plan: free

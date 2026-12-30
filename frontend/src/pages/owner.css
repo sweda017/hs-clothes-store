@@ -1,0 +1,21 @@
+.owner{min-height:100vh;background:#caf0f8;color:#03045e;font-family:Lato,sans-serif;padding:16px}
+.owner h1,.owner h2{font-family:Syne,sans-serif;font-weight:700;font-size:1.3rem;margin:8px 0}
+.owner header{display:flex;gap:16px;align-items:center;background:#03045e;color:#fff;padding:8px 16px;border-radius:8px}
+.owner header h1{flex:1}
+.owner .cols{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;margin-top:16px}
+@media(max-width:800px){.owner .cols{grid-template-columns:minmax(0,1fr)}}
+.owner details,.owner aside,.login form{background:#fff;border:1px solid #90e0ef;border-radius:8px;padding:12px;margin-bottom:8px}
+.owner input{border:1px solid #00b4d8;border-radius:6px;padding:6px 8px;margin:4px;max-width:100%}
+.owner button{background:#023e8a;color:#fff;border-radius:6px;padding:6px 12px;margin:4px}
+.owner button:hover{background:#0077b6}
+.owner .scroll{overflow-x:auto;background:#fff}
+.owner table{width:100%;border-collapse:collapse;text-align:left}
+.owner th{background:#0077b6;color:#fff}
+.owner th,.owner td{padding:6px 8px;border-bottom:1px solid #90e0ef}
+.owner tr.low{background:#90e0ef;font-weight:700}
+.owner .log{height:380px;overflow-y:auto}
+.owner .log p{white-space:pre-wrap;padding:8px;border-radius:8px;margin:6px 0}
+.owner .bot{background:#caf0f8}
+.owner .me{background:#03045e;color:#fff}
+.login{display:grid;place-items:center}
+.login input,.login button{display:block;width:100%;margin:8px 0}

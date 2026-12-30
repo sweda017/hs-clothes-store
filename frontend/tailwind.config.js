@@ -1,0 +1,73 @@
+import forms from "@tailwindcss/forms";
+
+// Design tokens from the HS Clothes Store design. Colours are CSS variables (see index.css):
+// green + orange for the shop, navy #03045e family for the admin block (.theme-admin).
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: ["./index.html", "./src/**/*.{js,jsx}"],
+  theme: {
+    extend: {
+      colors: {
+        "accent": "rgb(var(--c-accent) / <alpha-value>)",
+        "success": "rgb(var(--c-success) / <alpha-value>)",
+        "warning": "rgb(var(--c-warning) / <alpha-value>)",
+        "light-primary": "rgb(var(--c-light-primary) / <alpha-value>)",
+        "light-on-primary": "rgb(var(--c-light-on-primary) / <alpha-value>)",
+        "light-primary-container": "rgb(var(--c-light-primary-container) / <alpha-value>)",
+        "light-on-primary-container": "rgb(var(--c-light-on-primary-container) / <alpha-value>)",
+        "light-secondary": "rgb(var(--c-light-secondary) / <alpha-value>)",
+        "light-on-secondary": "rgb(var(--c-light-on-secondary) / <alpha-value>)",
+        "light-secondary-container": "rgb(var(--c-light-secondary-container) / <alpha-value>)",
+        "light-on-secondary-container": "rgb(var(--c-light-on-secondary-container) / <alpha-value>)",
+        "light-tertiary": "rgb(var(--c-light-tertiary) / <alpha-value>)",
+        "light-error": "rgb(var(--c-light-error) / <alpha-value>)",
+        "light-on-error": "rgb(var(--c-light-on-error) / <alpha-value>)",
+        "light-error-container": "rgb(var(--c-light-error-container) / <alpha-value>)",
+        "light-on-error-container": "rgb(var(--c-light-on-error-container) / <alpha-value>)",
+        "light-background": "rgb(var(--c-light-background) / <alpha-value>)",
+        "light-on-background": "rgb(var(--c-light-on-background) / <alpha-value>)",
+        "light-surface": "rgb(var(--c-light-surface) / <alpha-value>)",
+        "light-surface-dim": "rgb(var(--c-light-surface-dim) / <alpha-value>)",
+        "light-surface-container-lowest": "rgb(var(--c-light-surface-container-lowest) / <alpha-value>)",
+        "light-surface-container-low": "rgb(var(--c-light-surface-container-low) / <alpha-value>)",
+        "light-surface-container": "rgb(var(--c-light-surface-container) / <alpha-value>)",
+        "light-surface-container-high": "rgb(var(--c-light-surface-container-high) / <alpha-value>)",
+        "light-surface-container-highest": "rgb(var(--c-light-surface-container-highest) / <alpha-value>)",
+        "light-on-surface": "rgb(var(--c-light-on-surface) / <alpha-value>)",
+        "light-surface-variant": "rgb(var(--c-light-surface-variant) / <alpha-value>)",
+        "light-on-surface-variant": "rgb(var(--c-light-on-surface-variant) / <alpha-value>)",
+        "light-outline": "rgb(var(--c-light-outline) / <alpha-value>)",
+        "light-outline-variant": "rgb(var(--c-light-outline-variant) / <alpha-value>)",
+        "light-inverse-surface": "rgb(var(--c-light-inverse-surface) / <alpha-value>)",
+        "light-inverse-on-surface": "rgb(var(--c-light-inverse-on-surface) / <alpha-value>)",
+        "light-inverse-primary": "rgb(var(--c-light-inverse-primary) / <alpha-value>)",
+      },
+      borderRadius: { sm: "6px", DEFAULT: "12px", md: "12px", lg: "16px", xl: "20px", full: "9999px" },
+      spacing: {
+        "gutter-xs": "4px", "gutter-sm": "8px", "gutter-md": "16px", "gutter-lg": "24px",
+        "gutter-xl": "32px", section: "48px", "page-margin": "24px",
+      },
+      fontFamily: {
+        display: ['"Syne"', "sans-serif"], headline: ['"Syne"', "sans-serif"],
+        body: ['"Lato"', "sans-serif"], label: ['"Lato"', "sans-serif"], mono: ['"Fira Code"', "monospace"],
+      },
+      fontSize: {
+        "display-lg": ["44px", { lineHeight: "50px", letterSpacing: "-0.5px", fontWeight: "700" }],
+        "display-lg-mobile": ["32px", { lineHeight: "38px", letterSpacing: "-0.25px", fontWeight: "700" }],
+        "headline-lg": ["32px", { lineHeight: "38px", letterSpacing: "-0.25px", fontWeight: "700" }],
+        "headline-md": ["24px", { lineHeight: "30px", letterSpacing: "-0.15px", fontWeight: "600" }],
+        "headline-sm": ["18px", { lineHeight: "24px", letterSpacing: "0px", fontWeight: "600" }],
+        "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+        "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+        "body-sm": ["12px", { lineHeight: "16px", letterSpacing: "0.1px", fontWeight: "400" }],
+        "label-lg": ["14px", { lineHeight: "20px", letterSpacing: "0.2px", fontWeight: "700" }],
+        "label-md": ["12px", { lineHeight: "16px", letterSpacing: "0.3px", fontWeight: "700" }],
+        "label-sm": ["11px", { lineHeight: "14px", letterSpacing: "0.4px", fontWeight: "700" }],
+        "mono-md": ["13px", { lineHeight: "18px", fontWeight: "500" }],
+      },
+      transitionDuration: { "state-change": "120ms", "surface-enter": "220ms", "surface-exit": "150ms" },
+      transitionTimingFunction: { "state-change": "ease-out", "surface-enter": "cubic-bezier(0.2, 0, 0, 1)" },
+    },
+  },
+  plugins: [forms],
+};
